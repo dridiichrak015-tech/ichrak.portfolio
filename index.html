@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ichrak Dridi — Portfolio Académique & Professionnel</title>
+  <style>
+    :root {
+      --bg: #070d1b;
+      --bg-soft: #0d172d;
+      --card: #12203e;
+      --card-elev: #17284d;
+      --txt: #f8fafc;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --shadow: 0 14px 34px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.15), transparent 38%),
+        linear-gradient(170deg, var(--bg), var(--bg-soft), #0a1224);
+      color: var(--txt);
+      line-height: 1.65;
+      padding-bottom: 56px;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 13, 27, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--txt);
+      text-decoration: none;
+      font-size: 1.08rem;
+      letter-spacing: 0.2px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--cyan);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(18, 32, 62, 0.7);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-elev);
+      color: var(--txt);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn.active-tab {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #061021;
+      border-color: transparent;
+    }
+
+    .btn-grad {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #061021;
+      border: none;
+      font-weight: 800;
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(18, 32, 62, 0.94), rgba(15, 26, 51, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      line-height: 1.22;
+      margin: 12px 0;
+    }
+
+    .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      color: var(--sub);
+      font-size: 0.95rem;
+    }
+
+    .lang-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .profile-box {
+      background: rgba(7, 13, 27, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 156px;
+      height: 156px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid var(--violet);
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      margin-bottom: 12px;
+      color: var(--txt);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--txt);
+      margin-bottom: 6px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: rgba(7, 13, 27, 0.65);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .box {
+      background: rgba(7, 13, 27, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .item {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.92rem;
+      color: var(--sub);
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .item a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .item a:hover {
+      text-decoration: underline;
+    }
+
+    .proj-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .meta-line {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #bae6fd;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 880px) {
+      .hero, .grid3 {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body dir="ltr">
+  <header>
+    <div class="wrap row">
+      <a href="#top" class="brand" id="tBrand">Ichrak Dridi</a>
+      <nav class="nav">
+        <a href="#about" id="tNavAbout">À propos</a>
+        <a href="#edu" id="tNavEdu">Parcours</a>
+        <a href="#skills" id="tNavSkills">Compétences</a>
+        <a href="#softskills" id="tNavSoft">Soft Skills</a>
+        <a href="#languages" id="tNavLangs">Langues</a>
+        <a href="#projects" id="tNavProj">Projets</a>
+        <a href="#contact" id="tNavContact">Contact</a>
+      </nav>
+      <div class="row">
+        <button class="btn" id="openCv" type="button">CV</button>
+        <div class="lang-group" role="group" aria-label="Language switcher">
+          <button class="btn active-tab" id="btnFr" type="button" onclick="setLang('fr')">FR</button>
+          <button class="btn" id="btnAr" type="button" onclick="setLang('ar')">عربي</button>
+          <button class="btn" id="btnEn" type="button" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="card hero">
+      <div>
+        <span class="kicker" id="tBadge">Business Intelligence & E-Business • ESSECT Montfleury</span>
+        <h1 id="tHeroTitle">Bonjour, je suis <span class="grad">Ichrak Dridi</span></h1>
+        <p id="tHeroBio">Étudiante en Business Intelligence & E-Business à ESSECT Montfleury (après FSEG Nabeul), passionnée par le développement web (HTML, CSS, JavaScript), la programmation (Java, C), les bases de données, le marketing digital et les projets numériques.</p>
+        <div class="lang-pill" id="tLangBanner">Portfolio disponible en Français (FR), العربية (AR) et English (EN)</div>
+        <div class="row" style="margin-top: 16px; justify-content: flex-start;">
+          <a href="#projects" class="btn btn-grad" id="tCtaProj">Découvrir mes projets</a>
+          <button class="btn" id="openCv2" type="button">Aperçu CV</button>
+          <a href="mailto:dridiichrak015@gmail.com" class="btn" id="tCtaMail">dridiichrak015@gmail.com</a>
+        </div>
+      </div>
+      <div class="profile-box">
+        <img src="https://res.cloudinary.com/p4nwnfos/image/upload/f_auto,q_auto/29926" alt="Ichrak Dridi" class="avatar" />
+        <div style="font-weight: 800; font-size: 1.05rem;" id="tCardName">Ichrak Dridi</div>
+        <div style="color: var(--cyan); font-size: 0.9rem; font-weight: 600;" id="tCardRole">Business Intelligence & Web Dev</div>
+        <div style="color: var(--sub); font-size: 0.84rem; margin-top: 2px;" id="tCardLoc">Ariana / Tunis, Tunisie</div>
+        <div style="margin-top: 8px; font-size: 0.82rem;">
+          <a href="mailto:dridiichrak015@gmail.com" style="color: #7dd3fc; text-decoration: none;">dridiichrak015@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <h2 id="tAboutTitle">À propos de moi</h2>
+      <p id="tAboutText1">Je m'appelle Ichrak Dridi. Je développe mon profil entre l'informatique, le développement web, les bases de données, l'analyse décisionnelle et la gestion.</p>
+      <p id="tAboutText2" style="margin-top: 8px;">Je me caractérise par la discipline, l'envie d'apprendre vite, la régularité et l'esprit d'équipe, avec un intérêt marqué pour les technologies web, l'e-business et les projets concrets.</p>
+    </section>
+
+    <section id="edu" class="card">
+      <h2 id="tEduTitle">Parcours académique</h2>
+      <div class="item" id="tEdu1"><strong>2026–2027 :</strong> Licence en Business Intelligence & E-Business — ESSECT Montfleury, Tunis</div>
+      <div class="item" id="tEdu2"><strong>2024–2026 :</strong> Études universitaires en Informatique de Gestion — FSEG Nabeul</div>
+      <div class="item" id="tEdu3"><strong>2024 :</strong> Baccalauréat Économie et Gestion — Lycée Khaireddin, Ariana</div>
+    </section>
+
+    <section id="skills" class="card">
+      <h2 id="tSkillsTitle">Compétences, langages & matières</h2>
+      <div class="grid3">
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: var(--cyan);" id="tSk1">Développement & Programmation</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Java (POO)</span>
+            <span class="tag">C</span>
+            <span class="tag">Algorithmique</span>
+            <span class="tag">Git & GitHub</span>
+          </div>
+        </div>
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: var(--violet);" id="tSk2">Données, Modélisation & Maths</h3>
+          <div class="tags">
+            <span class="tag">SQL & Oracle</span>
+            <span class="tag">UML</span>
+            <span class="tag">Probabilités & Stats</span>
+            <span class="tag">Algèbre linéaire</span>
+            <span class="tag">Théorie des graphes</span>
+          </div>
+        </div>
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: #7dd3fc;" id="tSk3">Business, Digital & Gestion</h3>
+          <div class="tags">
+            <span class="tag">Business Intelligence</span>
+            <span class="tag">E-Business</span>
+            <span class="tag">Marketing Digital</span>
+            <span class="tag">Comptabilité générale</span>
+            <span class="tag">Travail en équipe</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Soft Skills dédiée (PPP) -->
+    <section id="softskills" class="card">
+      <h2 id="tSoftTitle">Soft Skills</h2>
+      <div class="box" style="margin-top: 0;">
+        <p id="tSoftLine">Travail en équipe, discipline et apprentissage rapide au service de projets structurés, de l'entraide collective, de la rigueur et de l'évolution continue.</p>
+        <div class="tags">
+          <span class="tag" id="tSoftTag1">Travail en équipe</span>
+          <span class="tag" id="tSoftTag2">Discipline</span>
+          <span class="tag" id="tSoftTag3">Apprentissage rapide</span>
+          <span class="tag" id="tSoftTag4">Développement personnel</span>
+          <span class="tag" id="tSoftTag5">Sérieux & engagement</span>
+          <span class="tag" id="tSoftTag6">Adaptabilité</span>
+          <span class="tag" id="tSoftTag7">Rigueur & vérification</span>
+          <span class="tag" id="tSoftTag8">Sens de l'organisation</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages" class="card">
+      <h2 id="tLangTitle">Langues</h2>
+      <div class="grid3">
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: var(--cyan);" id="tL1Name">Arabe (العربية)</h3>
+          <p id="tL1Level">Langue maternelle — Très bonne maîtrise à l'oral et à l'écrit.</p>
+        </div>
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: var(--violet);" id="tL2Name">Français</h3>
+          <p id="tL2Level">Courant / Bon niveau — Aisance à l'oral et à l'écrit dans un cadre académique et professionnel.</p>
+        </div>
+        <div class="box" style="margin-top: 0;">
+          <h3 style="color: #7dd3fc;" id="tL3Name">Anglais (English)</h3>
+          <p id="tL3Level">Niveau intermédiaire / bases — Compréhension et expression en progression continue.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <h2 id="tProjTitle">Projets académiques & personnels</h2>
+      <p id="tProjSub">Sélectionnez un projet pour consulter sa présentation détaillée.</p>
+
+      <div class="proj-tabs">
+        <button class="btn active-tab" id="tabChicora" type="button" onclick="selectProj('chicora')">Chicora (Boutique & Chatbot)</button>
+        <button class="btn" id="tabPpp" type="button" onclick="selectProj('ppp')">Projet PPP</button>
+        <button class="btn" id="tabSpotify" type="button" onclick="selectProj('spotify')">Projet Spotify</button>
+        <button class="btn" id="tabMovesafe" type="button" onclick="selectProj('movesafe')">MoveSafe</button>
+      </div>
+
+      <div class="box" id="projDetail">
+        <h3 id="pTitle" style="color: var(--cyan); font-size: 1.15rem;"></h3>
+        <p id="pDesc" style="margin-top: 6px;"></p>
+        <div class="meta-line" id="pMeta"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2 id="tContactTitle">Contact & Soumission</h2>
+      <div class="item" id="tContactName"><strong>Nom :</strong> Ichrak Dridi — إشراق دريدي</div>
+      <div class="item" id="tContactEmail"><strong>Email :</strong> <a href="mailto:dridiichrak015@gmail.com">dridiichrak015@gmail.com</a></div>
+      <div class="item" id="tContactLoc"><strong>Lieu :</strong> Ariana / Tunis, Tunisie</div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="tFooter">
+    Ichrak Dridi — dridiichrak015@gmail.com • Portfolio Académique & Professionnel
+  </footer>
+
+  <div class="modal" id="cvModal">
+    <div class="modal-box">
+      <div class="row" style="margin-bottom: 12px;">
+        <h3 id="tCvTitle">CV — Ichrak Dridi</h3>
+        <button class="btn" id="closeCv" type="button">✕</button>
+      </div>
+      <p id="tCvBody">Étudiante en Licence Business Intelligence & E-Business à ESSECT Montfleury (après FSEG Nabeul et Baccalauréat Économie et Gestion à Lycée Khaireddin, Ariana). Contact : dridiichrak015@gmail.com. Compétences en HTML, CSS, JavaScript, Java (POO), C, SQL/Oracle, UML, E-Business, marketing digital, soft skills (Travail en équipe, Discipline, Apprentissage rapide, Développement personnel, Sérieux & engagement, Adaptabilité, Rigueur & vérification, Sens de l'organisation), langues (Arabe, Français, Anglais) et projets (Chicora, PPP, Spotify, MoveSafe).</p>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      fr: {
+        dir: 'ltr', lang: 'fr', brand: 'Ichrak Dridi',
+        navAbout: 'À propos', navEdu: 'Parcours', navSkills: 'Compétences', navSoft: 'Soft Skills', navLangs: 'Langues', navProj: 'Projets', navContact: 'Contact',
+        badge: 'Business Intelligence & E-Business • ESSECT Montfleury',
+        heroTitle: 'Bonjour, je suis <span class="grad">Ichrak Dridi</span>',
+        heroBio: "Étudiante en Business Intelligence & E-Business à ESSECT Montfleury (après FSEG Nabeul), passionnée par le développement web (HTML, CSS, JavaScript), la programmation (Java, C), les bases de données, le marketing digital et les projets numériques.",
+        langBanner: 'Portfolio disponible en Français (FR), العربية (AR) et English (EN)',
+        ctaProj: 'Découvrir mes projets',
+        cardName: 'Ichrak Dridi', cardRole: 'Business Intelligence & Web Dev', cardLoc: 'Ariana / Tunis, Tunisie',
+        aboutTitle: 'À propos de moi',
+        aboutText1: "Je m'appelle Ichrak Dridi. Je développe mon profil entre l'informatique, le développement web, les bases de données, l'analyse décisionnelle et la gestion.",
+        aboutText2: "Je me caractérise par la discipline, l'envie d'apprendre vite, la régularité et l'esprit d'équipe, avec un intérêt marqué pour les technologies web, l'e-business et les projets concrets.",
+        eduTitle: 'Parcours académique',
+        edu1: '<strong>2026–2027 :</strong> Licence en Business Intelligence & E-Business — ESSECT Montfleury, Tunis',
+        edu2: '<strong>2024–2026 :</strong> Études universitaires en Informatique de Gestion — FSEG Nabeul',
+        edu3: '<strong>2024 :</strong> Baccalauréat Économie et Gestion — Lycée Khaireddin, Ariana',
+        skillsTitle: 'Compétences, langages & matières',
+        sk1: 'Développement & Programmation', sk2: 'Données, Modélisation & Maths', sk3: 'Business, Digital & Gestion',
+        softTitle: 'Soft Skills',
+        softLine: "Travail en équipe, discipline et apprentissage rapide au service de projets structurés, de l'entraide collective, de la rigueur et de l'évolution continue.",
+        softTags: [
+          'Travail en équipe',
+          'Discipline',
+          'Apprentissage rapide',
+          'Développement personnel',
+          'Sérieux & engagement',
+          'Adaptabilité',
+          'Rigueur & vérification',
+          "Sens de l'organisation"
+        ],
+        langTitle: 'Langues',
+        l1Name: 'Arabe (العربية)', l1Level: "Langue maternelle — Très bonne maîtrise à l'oral et à l'écrit.",
+        l2Name: 'Français', l2Level: "Courant / Bon niveau — Aisance à l'oral et à l'écrit dans un cadre académique et professionnel.",
+        l3Name: 'Anglais (English)', l3Level: "Niveau intermédiaire / bases — Compréhension et expression en progression continue.",
+        projTitle: 'Projets académiques & personnels',
+        projSub: 'Sélectionnez un projet pour consulter sa présentation détaillée.',
+        tabChicora: 'Chicora (Boutique & Chatbot)', tabPpp: 'Projet PPP', tabSpotify: 'Projet Spotify', tabMovesafe: 'MoveSafe',
+        contactTitle: 'Contact & Soumission',
+        contactName: '<strong>Nom :</strong> Ichrak Dridi — إشراق دريدي',
+        contactEmail: '<strong>Email :</strong> <a href="mailto:dridiichrak015@gmail.com">dridiichrak015@gmail.com</a>',
+        contactLoc: '<strong>Lieu :</strong> Ariana / Tunis, Tunisie',
+        footer: 'Ichrak Dridi — dridiichrak015@gmail.com • Portfolio Académique & Professionnel',
+        cvTitle: 'CV — Ichrak Dridi',
+        cvBody: "Étudiante en Licence Business Intelligence & E-Business à ESSECT Montfleury (après FSEG Nabeul et Baccalauréat Économie et Gestion à Lycée Khaireddin, Ariana). Contact : dridiichrak015@gmail.com. Compétences en HTML, CSS, JavaScript, Java (POO), C, SQL/Oracle, UML, E-Business, marketing digital, soft skills (Travail en équipe, Discipline, Apprentissage rapide, Développement personnel, Sérieux & engagement, Adaptabilité, Rigueur & vérification, Sens de l'organisation), langues (Arabe, Français, Anglais) et projets (Chicora, PPP, Spotify, MoveSafe).",
+        projects: {
+          chicora: {
+            title: 'Chicora — Boutique Web de Vêtements & Chatbot Client',
+            desc: 'Projet de boutique en ligne de vêtements développé avec HTML, CSS et JavaScript et hébergé sur GitHub, intégrant un panier interactif et un chatbot d’assistance client.',
+            meta: 'Outils & Stack : HTML5, CSS3, JavaScript, Chatbot Client, GitHub'
+          },
+          ppp: {
+            title: 'Projet PPP — Projet Personnel et Professionnel',
+            desc: 'Travail structuré sur l’orientation académique et professionnelle, l’analyse SWOT personnelle, la définition du projet professionnel, le travail en groupe et la présentation orale.',
+            meta: 'Axes : Bilan personnel, SWOT, Orientation, Travail d’équipe, Soutenance'
+          },
+          spotify: {
+            title: 'Projet Spotify — Économie Numérique & Modèle Économique',
+            desc: 'Présentation et analyse consacrée à Spotify : son positionnement dans l’économie numérique, son modèle freemium/abonnement, l’expérience utilisateur et la recommandation.',
+            meta: 'Thème : Économie numérique, Streaming, Modèle freemium, Recommandation'
+          },
+          movesafe: {
+            title: 'MoveSafe — Mobilité & Sécurité',
+            desc: 'Concept et architecture numérique orientée sécurité des déplacements, alertes claires, repères fiables et interface réactive.',
+            meta: 'Domaine : Mobilité, Prévention, Alertes claires, Expérience utilisateur'
+          }
+        }
+      },
+      ar: {
+        dir: 'rtl', lang: 'ar', brand: 'إشراق دريدي',
+        navAbout: 'نبذة عني', navEdu: 'المسار', navSkills: 'المهارات', navSoft: 'Soft Skills', navLangs: 'اللغات', navProj: 'المشاريع', navContact: 'التواصل',
+        badge: 'ذكاء الأعمال والأعمال الإلكترونية • مونفلوري',
+        heroTitle: 'أهلاً بك، أنا <span class="grad">إشراق دريدي</span>',
+        heroBio: 'طالبة في ذكاء الأعمال والأعمال الإلكترونية بمونفلوري (بعد كلية العلوم الاقتصادية والتصرف بنابل)، مهتمة بتطوير الويب (HTML, CSS, JavaScript)، البرمجة (Java, C)، قواعد البيانات، التسويق الرقمي، والمشاريع الرقمية.',
+        langBanner: 'الموقع متاح باللغات: الفرنسية (FR)، العربية (AR)، والإنجليزية (EN)',
+        ctaProj: 'استعراض مشاريعي',
+        cardName: 'إشراق دريدي', cardRole: 'ذكاء الأعمال وتطوير الويب', cardLoc: 'أريانة / تونس، تونس',
+        aboutTitle: 'نبذة عني',
+        aboutText1: 'اسمي إشراق دريدي. أجمع بين الإعلامية، تطوير الويب، قواعد البيانات، التحليل، والتصرف لبناء مشاريع منظمة وواضحة ومفيدة.',
+        aboutText2: 'أتميز بالانضباط، سرعة التعلم، المواظبة، والعمل الجماعي، مع اهتمام واضح بتطوير الويب والأعمال الإلكترونية والمشاريع العملية.',
+        eduTitle: 'المسار الأكاديمي',
+        edu1: '<strong>2026–2027 :</strong> إجازة في ذكاء الأعمال والأعمال الإلكترونية — مونفلوري، تونس',
+        edu2: '<strong>2024–2026 :</strong> دراسات جامعية في الإعلامية المطبقة على التصرف — كلية العلوم الاقتصادية والتصرف بنابل',
+        edu3: '<strong>2024 :</strong> بكالوريا اقتصاد وتصرف — معهد خير الدين بأريانة',
+        skillsTitle: 'المهارات واللغات والمواد الدراسية',
+        sk1: 'الويب والبرمجة', sk2: 'البيانات والنمذجة والرياضيات', sk3: 'الأعمال والرقمي والتصرف',
+        softTitle: 'Soft Skills',
+        softLine: "Travail en équipe, discipline et apprentissage rapide au service de projets structurés, de l'entraide collective, de la rigueur et de l'évolution continue.",
+        softTags: [
+          'Travail en équipe',
+          'Discipline',
+          'Apprentissage rapide',
+          'Développement personnel',
+          'Sérieux & engagement',
+          'Adaptabilité',
+          'Rigueur & vérification',
+          "Sens de l'organisation"
+        ],
+        langTitle: 'اللغات',
+        l1Name: 'العربية', l1Level: 'اللغة الأم — إتقان جيد جداً تحدثاً وكتابةً وفهماً.',
+        l2Name: 'الفرنسية', l2Level: 'جيد جداً — تحدث وكتابة وفهم في السياق الدراسي والمهني.',
+        l3Name: 'الإنجليزية (English)', l3Level: 'مستوى متوسط / أساسيات — فهم وتواصل في تحسن مستمر.',
+        projTitle: 'المشاريع الجامعية والشخصية',
+        projSub: 'اختاري مشروعاً لعرض تفاصيله الكاملة.',
+        tabChicora: 'شيكورا Chicora (بوتيك وشات بوت)', tabPpp: 'مشروع PPP', tabSpotify: 'مشروع Spotify', tabMovesafe: 'MoveSafe',
+        contactTitle: 'التواصل والتسليم',
+        contactName: '<strong>الاسم :</strong> إشراق دريدي — Ichrak Dridi',
+        contactEmail: '<strong>البريد الإلكتروني :</strong> <a href="mailto:dridiichrak015@gmail.com">dridiichrak015@gmail.com</a>',
+        contactLoc: '<strong>الموقع :</strong> أريانة / تونس، تونس',
+        footer: 'إشراق دريدي — dridiichrak015@gmail.com • ملف أكاديمي ومهني',
+        cvTitle: 'السيرة الذاتية — إشراق دريدي',
+        cvBody: "طالبة في إجازة ذكاء الأعمال والأعمال الإلكترونية بمونفلوري (بعد كلية العلوم الاقتصادية والتصرف بنابل وبكالوريا اقتصاد وتصرف بمعهد خير الدين بأريانة). البريد الإلكتروني: dridiichrak015@gmail.com. مهارات في HTML, CSS, JavaScript, Java (POO), C, SQL/Oracle, UML، الأعمال الإلكترونية، التسويق الرقمي، Soft Skills (Travail en équipe, Discipline, Apprentissage rapide, Développement personnel, Sérieux & engagement, Adaptabilité, Rigueur & vérification, Sens de l'organisation)، اللغات (العربية، الفرنسية، الإنجليزية)، ومشاريع شيكورا وPPP وSpotify وMoveSafe.",
+        projects: {
+          chicora: {
+            title: 'شيكورا Chicora — موقع بوتيك ملابس وشات بوت خدمة الحرفاء',
+            desc: 'مشروع موقع متجر ملابس مطوّر بـ HTML وCSS وJavaScript ومرفوع على GitHub، يتضمن سلة تسوق تفاعلية وشات بوت لمساعدة الحرفاء.',
+            meta: 'الأدوات والتقنيات: HTML5, CSS3, JavaScript، شات بوت خدمة الحرفاء، GitHub'
+          },
+          ppp: {
+            title: 'مشروع PPP — المشروع الشخصي والمهني',
+            desc: 'عمل منظم حول التوجه الدراسي والمهني، تحليل SWOT الشخصي، تحديد الأهداف المهنية، العمل الجماعي، والعرض الشفهي.',
+            meta: 'المحاور: التقييم الذاتي، تحليل SWOT، التوجه المهني، العمل الجماعي، العرض'
+          },
+          spotify: {
+            title: 'مشروع Spotify — الاقتصاد الرقمي ونموذج العمل',
+            desc: 'عرض وتحليل حول منصة Spotify: مكانتها في الاقتصاد الرقمي، نموذج الاشتراك والمجاني، تجربة المستخدم، ونظام التوصيات.',
+            meta: 'المحور: الاقتصاد الرقمي، البث الموسيقي، نموذج الاشتراك، التوصيات'
+          },
+          movesafe: {
+            title: 'MoveSafe — التنقل والسلامة',
+            desc: 'تصور رقمي يركز على سلامة التنقل، التنبيهات الواضحة، المعالم الموثوقة، وسلاسة مسار المستخدم.',
+            meta: 'المجال: التنقل، الوقاية، وضوح التنبيهات، تجربة المستخدم'
+          }
+        }
+      },
+      en: {
+        dir: 'ltr', lang: 'en', brand: 'Ichrak Dridi',
+        navAbout: 'About', navEdu: 'Education', navSkills: 'Skills', navSoft: 'Soft Skills', navLangs: 'Languages', navProj: 'Projects', navContact: 'Contact',
+        badge: 'Business Intelligence & E-Business • ESSECT Montfleury',
+        heroTitle: 'Hello, I am <span class="grad">Ichrak Dridi</span>',
+        heroBio: 'Business Intelligence & E-Business student at ESSECT Montfleury (after FSEG Nabeul), passionate about web development (HTML, CSS, JavaScript), programming (Java, C), databases, digital marketing, and digital projects.',
+        langBanner: 'Portfolio available in Français (FR), العربية (AR), and English (EN)',
+        ctaProj: 'Explore my projects',
+        cardName: 'Ichrak Dridi', cardRole: 'Business Intelligence & Web Dev', cardLoc: 'Ariana / Tunis, Tunisia',
+        aboutTitle: 'About me',
+        aboutText1: 'My name is Ichrak Dridi. I am building my profile across computer science, web development, databases, decision analytics, and management.',
+        aboutText2: 'I value discipline, fast learning, consistency, and teamwork, with a strong interest in web technologies, e-business, and hands-on projects.',
+        eduTitle: 'Academic background',
+        edu1: '<strong>2026–2027:</strong> Bachelor in Business Intelligence & E-Business — ESSECT Montfleury, Tunis',
+        edu2: '<strong>2024–2026:</strong> University studies in Business Computing — FSEG Nabeul',
+        edu3: '<strong>2024:</strong> High School Diploma (Baccalauréat) in Economics & Management — Lycée Khaireddin, Ariana',
+        skillsTitle: 'Skills, languages & coursework',
+        sk1: 'Development & Programming', sk2: 'Data, Modeling & Math', sk3: 'Business, Digital & Management',
+        softTitle: 'Soft Skills',
+        softLine: "Travail en équipe, discipline et apprentissage rapide au service de projets structurés, de l'entraide collective, de la rigueur et de l'évolution continue.",
+        softTags: [
+          'Travail en équipe',
+          'Discipline',
+          'Apprentissage rapide',
+          'Développement personnel',
+          'Sérieux & engagement',
+          'Adaptabilité',
+          'Rigueur & vérification',
+          "Sens de l'organisation"
+        ],
+        langTitle: 'Languages',
+        l1Name: 'Arabic (العربية)', l1Level: 'Native language — Strong spoken and written fluency.',
+        l2Name: 'French (Français)', l2Level: 'Fluent / Good level — Comfortable spoken and written command in academic and professional contexts.',
+        l3Name: 'English', l3Level: 'Intermediate / foundations — Comprehension and expression continuously improving.',
+        projTitle: 'Academic & personal projects',
+        projSub: 'Select a project to view its overview.',
+        tabChicora: 'Chicora (Store & Chatbot)', tabPpp: 'PPP Project', tabSpotify: 'Spotify Project', tabMovesafe: 'MoveSafe',
+        contactTitle: 'Contact & Submission',
+        contactName: '<strong>Name:</strong> Ichrak Dridi — إشراق دريدي',
+        contactEmail: '<strong>Email:</strong> <a href="mailto:dridiichrak015@gmail.com">dridiichrak015@gmail.com</a>',
+        contactLoc: '<strong>Location:</strong> Ariana / Tunis, Tunisia',
+        footer: 'Ichrak Dridi — dridiichrak015@gmail.com • Academic & Professional Portfolio',
+        cvTitle: 'CV — Ichrak Dridi',
+        cvBody: "Business Intelligence & E-Business student at ESSECT Montfleury (after FSEG Nabeul and Baccalauréat in Economics & Management at Lycée Khaireddin, Ariana). Contact: dridiichrak015@gmail.com. Skills in HTML, CSS, JavaScript, Java (OOP), C, SQL/Oracle, UML, E-Business, digital marketing, soft skills (Travail en équipe, Discipline, Apprentissage rapide, Développement personnel, Sérieux & engagement, Adaptabilité, Rigueur & vérification, Sens de l'organisation), languages (Arabic, French, English), and projects (Chicora, PPP, Spotify, MoveSafe).",
+        projects: {
+          chicora: {
+            title: 'Chicora — Online Clothing Store & Customer Chatbot',
+            desc: 'Clothing store web project built with HTML, CSS, and JavaScript and hosted on GitHub, featuring an interactive shopping cart and a customer-support chatbot.',
+            meta: 'Tools & Stack: HTML5, CSS3, JavaScript, Customer Chatbot, GitHub'
+          },
+          ppp: {
+            title: 'PPP Project — Personal & Professional Project',
+            desc: 'Structured work on academic and career orientation, personal SWOT analysis, career goal definition, teamwork, and oral presentation.',
+            meta: 'Focus: Self-assessment, SWOT, Career path, Teamwork, Defense'
+          },
+          spotify: {
+            title: 'Spotify Project — Digital Economy & Business Model',
+            desc: 'Presentation and analysis of Spotify: its role in the digital economy, freemium/subscription model, user experience, and recommendation system.',
+            meta: 'Topic: Digital economy, Streaming, Freemium model, Recommendations'
+          },
+          movesafe: {
+            title: 'MoveSafe — Mobility & Safety',
+            desc: 'Digital concept focused on safe movement, clear alerts, reliable cues, and a responsive user interface.',
+            meta: 'Domain: Mobility, Prevention, Clear alerts, UX'
+          }
+        }
+      }
+    };
+
+    let currentLang = 'fr';
+    let currentProj = 'chicora';
+
+    function setLang(lang) {
+      if (!DATA[lang]) return;
+      currentLang = lang;
+      const d = DATA[lang];
+
+      document.documentElement.lang = d.lang;
+      document.documentElement.dir = d.dir;
+      document.body.dir = d.dir;
+
+      document.getElementById('btnFr').classList.toggle('active-tab', lang === 'fr');
+      document.getElementById('btnAr').classList.toggle('active-tab', lang === 'ar');
+      document.getElementById('btnEn').classList.toggle('active-tab', lang === 'en');
+
+      const map = {
+        tBrand: d.brand,
+        tNavAbout: d.navAbout,
+        tNavEdu: d.navEdu,
+        tNavSkills: d.navSkills,
+        tNavSoft: d.navSoft,
+        tNavLangs: d.navLangs,
+        tNavProj: d.navProj,
+        tNavContact: d.navContact,
+        tBadge: d.badge,
+        tHeroBio: d.heroBio,
+        tLangBanner: d.langBanner,
+        tCtaProj: d.ctaProj,
+        tCardName: d.cardName,
+        tCardRole: d.cardRole,
+        tCardLoc: d.cardLoc,
+        tAboutTitle: d.aboutTitle,
+        tAboutText1: d.aboutText1,
+        tAboutText2: d.aboutText2,
+        tEduTitle: d.eduTitle,
+        tSkillsTitle: d.skillsTitle,
+        tSk1: d.sk1,
+        tSk2: d.sk2,
+        tSk3: d.sk3,
+        tSoftTitle: d.softTitle,
+        tSoftLine: d.softLine,
+        tLangTitle: d.langTitle,
+        tL1Name: d.l1Name,
+        tL1Level: d.l1Level,
+        tL2Name: d.l2Name,
+        tL2Level: d.l2Level,
+        tL3Name: d.l3Name,
+        tL3Level: d.l3Level,
+        tProjTitle: d.projTitle,
+        tProjSub: d.projSub,
+        tabChicora: d.tabChicora,
+        tabPpp: d.tabPpp,
+        tabSpotify: d.tabSpotify,
+        tabMovesafe: d.tabMovesafe,
+        tContactTitle: d.contactTitle,
+        tFooter: d.footer,
+        tCvTitle: d.cvTitle,
+        tCvBody: d.cvBody
+      };
+
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+
+      const softTagIds = [
+        'tSoftTag1', 'tSoftTag2', 'tSoftTag3', 'tSoftTag4',
+        'tSoftTag5', 'tSoftTag6', 'tSoftTag7', 'tSoftTag8'
+      ];
+      softTagIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && d.softTags && d.softTags[idx]) el.textContent = d.softTags[idx];
+      });
+
+      document.getElementById('tHeroTitle').innerHTML = d.heroTitle;
+      document.getElementById('tEdu1').innerHTML = d.edu1;
+      document.getElementById('tEdu2').innerHTML = d.edu2;
+      document.getElementById('tEdu3').innerHTML = d.edu3;
+      document.getElementById('tContactName').innerHTML = d.contactName;
+      document.getElementById('tContactEmail').innerHTML = d.contactEmail;
+      document.getElementById('tContactLoc').innerHTML = d.contactLoc;
+
+      renderProj(currentProj);
+    }
+
+    function selectProj(projKey) {
+      currentProj = projKey;
+      const keys = ['chicora', 'ppp', 'spotify', 'movesafe'];
+      const tabIds = ['tabChicora', 'tabPpp', 'tabSpotify', 'tabMovesafe'];
+      keys.forEach((k, idx) => {
+        const btn = document.getElementById(tabIds[idx]);
+        if (btn) btn.classList.toggle('active-tab', k === projKey);
+      });
+      renderProj(projKey);
+    }
+
+    function renderProj(projKey) {
+      const d = DATA[currentLang] || DATA.fr;
+      const p = d.projects[projKey] || d.projects.chicora;
+
+      document.getElementById('pTitle').textContent = p.title;
+      document.getElementById('pDesc').textContent = p.desc;
+      document.getElementById('pMeta').textContent = p.meta;
+    }
+
+    const cvModal = document.getElementById('cvModal');
+    document.getElementById('openCv').addEventListener('click', () => cvModal.classList.add('open'));
+    document.getElementById('openCv2').addEventListener('click', () => cvModal.classList.add('open'));
+    document.getElementById('closeCv').addEventListener('click', () => cvModal.classList.remove('open'));
+    cvModal.addEventListener('click', (e) => {
+      if (e.target === cvModal) cvModal.classList.remove('open');
+    });
+
+    setLang('fr');
+  </script>
+</body>
+</html>
